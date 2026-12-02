@@ -96,6 +96,15 @@
       height: 100%;
       cursor: crosshair;
     }
+    #photo-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
 
     .controls {
       display: flex;
@@ -189,7 +198,7 @@
     <h2>Welcome to the Evilest Cookie!</h2>
     <p>Are you a new or returning player?</p> 
     <form id ="new-or-returning">
-      <button onclick="showScreen('entry-screen')" type="submit" id="newplayer" >New Player</button>
+      <button type="submit" id="newplayer" >New Player</button>
       <button type="submit" id="returningplayer">Returning Player</button>
     </form>
     </div>
@@ -231,6 +240,7 @@
             alt="Honeycomb Cookie" 
           />
           <canvas id="trace-canvas" width="460" height="460"></canvas>
+          <canvas id="photo-canvas" width="460" height="460"></canvas>
         </div>
 
         <div class="controls">
