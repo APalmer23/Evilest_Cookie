@@ -78,7 +78,7 @@ canvas.addEventListener("mousedown", async (e) => {
     isCutting = true;
     lastX = e.offsetX;
     lastY = e.offsetY;  
-    const timeoutID = setTimeout(() => { console.log("Timer Started!"); }, 600000);
+    //const timeoutID = setTimeout(() => { console.log("Timer Started!"); }, 600000);
   }
 })
 
@@ -105,7 +105,7 @@ canvas.addEventListener("mouseleave", async () => {
 
 
 //When mouse released, end cutting, prevent cutting this cookie again, and end timer
-canvas.addEventListener("mouseup", async() => {
+canvas.addEventListener("mouseup", async () => {
   isCutting = false;
   hasCut = true;
 })
@@ -118,7 +118,6 @@ doneButton.addEventListener("click", async () => {
   }
 })
 
-
 const randAccuracy = Number((Math.random() * 100).toFixed(2));
 const randTime = Number((Math.random() * 60).toFixed(2));
 //CALL THESE TO GET GAME DATA
@@ -129,7 +128,6 @@ function getAccuracy() {
 function getTime() {
   return randTime;
 }
-
 
 //TRY THESE IF THE OTHER RETURN FUNCTIONS DON'T WORK
 //function getAccuracy() {
