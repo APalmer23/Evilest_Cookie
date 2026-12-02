@@ -31,7 +31,7 @@ def get_shape():
 
             if results:
                 current_folder = Path(__file__).resolve()
-                file_path = current_folder / results[0]
+                file_path = current_folder / "shapes" / results[0]
                 return {"shape": file_path.read_bytes(), "shape_id": results[1]}, 200
     return {"error": "Invalid request"}, 400
 
