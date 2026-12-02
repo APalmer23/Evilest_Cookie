@@ -1,9 +1,45 @@
 //!!!!!!! Elements called in cookie.js that don't have correct name from index.html !!!!!!!
+//inputField (text box for entering player username) = name
 //PLAYBUTTON (button to get new cookie) = 
-//PLAYAREA (image background for player to trace) = 
+//PLAYAREA (canvas/image background for player to trace) = 
 //CANVAS (area where player can trace) = 
 //DONEBUTTON (button to save attempt) = 
 
+//DOUBLE CHECK ALL CONST AND LETS TO MAKE SURE THEY MAKE SENSE
+
+
+//USERNAME
+const inputField = document.getElementById("name");
+const newPlayerButton = document.getElementById("newplayer");
+const returningPlayerButton = document.getElementById("returningplayer");
+const usernameButton = document.getElementById("start-btn");
+
+let returning = false;
+
+
+returningPlayerButton.addEventListener("click", () => {
+  returning = true;
+})
+
+
+usernameButton.addEventListener("click", () => {
+  if (!returning) {
+    let newUsername = inputField.value;
+    //check database to see if username exists already
+    //if it doesn't
+    //use /api/has_user
+    let response = await fetch("http://127.0.0.1:5000/api/has_user", {
+      method: "POST",
+      body: username
+    });
+    let data = await response.json();
+    if (!data["result"]) {
+      const username = newUsername;
+    } else {
+      //repeat 
+    }
+  }
+})
 
 
 //ACTUAL GAME
@@ -21,12 +57,18 @@ ctx.strokeStyle = "white";
 ctx.lineWidth = 2;
 ctx.lineCap = "round";
 
+const playArea = document.getElementById("PLAYAREA");
+const playCtx = playArea.getContext("2d");
+const img = new 
+
 
 //Display image in play area and prep game, but don't start timer
 document.getElementById("PLAYBUTTON").addEventListener("click", async () => {
   const playArea = document.getElementById("PLAYAREA");
   //load image
+  //playArea.src = "image source"
   //show as bitmap to playArea
+  
 })
 
 
@@ -56,7 +98,9 @@ canvas.addEventListener("mousemove", async (e) => {
 
 
 canvas.addEventListener("mouseleave", async () => {
-  //end game if mouse leaves canvas
+  clearTimeout(timeoutID);
+  isCutting = false;
+  hasCut = true;
 })
 
 
