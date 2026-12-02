@@ -3,6 +3,7 @@ import psycopg
 import os
 import random
 from dotenv import load_dotenv
+from pathlib import Path
 
 load_dotenv()
 conn_str = os.environ["DATABASE_URL"]
@@ -23,13 +24,15 @@ def get_shape():
     with psycopg.connect(conn_str) as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT * FROM Shapes WHERE id = %s",
+                "SELECT image, id FROM Shapes WHERE id = %s",
                 (random.randint(0, 99), "")
             )
             results = cur.fetchone()
 
             if results:
-                return {"shape": results[0], "shape_id": results[1]}, 200
+                current_folder = Path(__file__).resolve()
+                file_path = current_folder / results[0]
+                return {"shape": file_path.read_bytes(), "shape_id": results[1]}, 200
     return {"error": "Invalid request"}, 400
 
 
