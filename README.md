@@ -67,10 +67,10 @@
 ## 5. Diagrams
 
 ### UX Screen Flow
-![UX Screen Flow](./images/ux.png)
+![UX Screen Flow](./ux.png)
 
 ### Database UML Diagram
-![Database UML Diagram](./images/uml.png)
+![Database UML Diagram](./uml.png)
 
 ---
 
