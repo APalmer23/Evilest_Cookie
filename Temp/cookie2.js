@@ -1,15 +1,3 @@
-// const form = document.getElementById('contactForm');
-// form.addEventListener('submit', (event) => {
-//    const API_URL = 'YOUR ENDPOINT HERE';
-//    event.preventDefault();
-//    const formData = new FormData(form);
-//    const name = formData.get("name");
-  
-//    current_name = name;
-//    document.getElementById('logged_in').innerText = current_name;
-// });
-// //End of set up for website
-// */
 //!!!!!!! Elements called in cookie.js that don't have correct name from index.html !!!!!!!
 // returningDiv (div of the Returning or New Player screen) = returning-or-new
 // usernameDiv (div of the Username Input screen) = entry-screen
@@ -34,25 +22,20 @@ const canvas = document.getElementById("trace-canvas");
 const gameCtx = canvas.getContext("2d");
 const doneButton = document.getElementById("submit-score-btn");
 const refImage = document.getElementById("photo-canvas");
-const photoCtx = refImage.getContext("2d");
+const photoCtx = referenceImage.getContext("2d");
 
 
 let returning = false;
 
 
 newPlayerButton.addEventListener("click", () => {
-  returning = false;
-  errorText.textContent = "";
-  inputField.value = "";
-  returningDiv.hidden = true;
-  usernameDiv.hidden = false;
+  usernameDiv.style.display = "block";
+  returningDiv.style.display = "none";
 })
 
 
 returningPlayerButton.addEventListener("click", () => {
   returning = true;
-  errorText.textContent = "";
-  inputField.value ="";
   usernameDiv.style.display = "block";
   returningDiv.style.display = "none";
 })
@@ -62,10 +45,6 @@ returningPlayerButton.addEventListener("click", () => {
 usernameButton.addEventListener("click", async () => {
   let newUsername = inputField.value;
 
-  if(!newUsername){
-     errorText.textContent= "Please enter a name first."; 
-  }
-  try {
   // Check database to see if username exists already
   let usernameCheck = await fetch("http://127.0.0.1:5000/api/has_user", {
     method: "POST",
@@ -88,20 +67,9 @@ usernameButton.addEventListener("click", async () => {
     const cookieID = tempCookie["shape_id"];
     img.src = tempCookie["shape"];
   }
-    else if (userExists && !returning) {
-      const randomNum = Math.floor(100 + Math.random() * 900);
-      errorText.textContent = `"${enteredName}" is already in use. Try a variation like "${enteredName}_${randomNum}".`;
-    } 
-    // CASE C: Returning player typed a name that doesn't exist
-    else if (!userExists && returning) {
-      errorText.textContent = `No player found named "${enteredName}". Check your spelling or go back and select New Player.`;
-    }
+  // else errorText.textContext = "Invalid username";
+})
 
-  } catch (error) {
-    console.error("Server error:", error);
-    errorText.textContent = "Could not connect to the game server.";
-  }
-});
 
 
 //ACTUAL GAME
@@ -206,3 +174,54 @@ function getAccuracy(gameCtx, refImage) {
 function getTime() {
   return randTime;
 }
+
+
+//start of website code
+let current_name = "";
+
+
+document.getElementById("loadBtn").addEventListener("click", async () => {
+ const table = document.getElementById("myTable");
+
+
+ try {
+   const response = await fetch("http://192.168.110.146:5000/api/leaderboard");
+   const data = await response.json();
+  
+   data.forEach(datapoint => {
+     // Create a new row (<tr>)
+     const row = document.createElement("tr");
+
+
+     // Loop through object values to create cells (<td>)
+     Object.values(datapoint).forEach(text => {
+         const cell = document.createElement("td");
+         cell.textContent = text; // Safely assign text content
+         row.appendChild(cell);   // Add cell to the row
+     });
+
+
+     // Append the completed row to the table body
+     tableBody.appendChild(row);
+   });
+ } catch (err) {
+   document.getElementById("output").textContent = "Error: " + err.message;
+ }
+});
+
+
+
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', (event) => {
+   const API_URL = 'YOUR ENDPOINT HERE';
+   event.preventDefault();
+   const formData = new FormData(form);
+   const name = formData.get("name");
+  
+   current_name = name;
+   document.getElementById('logged_in').innerText = current_name;
+});
+//End of set up for website
+
+
+
