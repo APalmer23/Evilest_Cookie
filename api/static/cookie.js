@@ -87,9 +87,13 @@ async function handleUsernameSubmit(e) {
   errorText.classList.remove("error");
 
   try {
-    let usernameCheck = await fetch("http://127.0.0.1:5000/api/has_user", {
+    let usernameCheck = await fetch("http://10.0.30.3:5000/api/has_user", {
       method: "POST",
-      body: newUsername
+      headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+      },
+      body: JSON.stringify({"name": newUsername})
     });
     let data = await usernameCheck.json();
     const userExists = Boolean(data["result"]);
@@ -106,7 +110,7 @@ async function handleUsernameSubmit(e) {
         photoCtx.clearRect(0, 0, refImage.width, refImage.height);
         photoCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
       };
-      const getCookie = await fetch("http://127.0.0.1:5000/api/get_shape");
+      const getCookie = await fetch("http://10.0.30.3:5000/api/get_shape");
       const tempCookie = await getCookie.json();
       cookieID = tempCookie["shape_id"];
       img.src = tempCookie["shape"];
@@ -216,7 +220,7 @@ doneButton.addEventListener("click", async () => {
       time: time,
       shape_id: cookieID
     };
-    const submission = await fetch("http://127.0.0.1:5000/api/submit", {
+    const submission = await fetch("http://10.0.30.3:5000/api/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(submissionData)
