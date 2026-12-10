@@ -140,10 +140,10 @@
       background-color: #b45309;
     }
     button.secondary {
-      background-color: #6b7280;
+      background-color: #d97706;
     }
     button.secondary:hover {
-      background-color: #4b5563;
+      background-color: #b45309;
     }
     .status {
       margin-top: 12px;
@@ -187,39 +187,47 @@
         height: auto;
         aspect-ratio: 1 / 1;
       }
+      .back-link { 
+        background: none; 
+        color: #6b7280; 
+        padding: 0; 
+        margin-top: 12px; 
+        font-size: 14px; 
+        text-decoration: underline; 
+      }
     }
   </style>
 </head>
 <body>
 
-  <!--SCREEN 1: Returning or New Player-->
-  <div id= "returning-or-new" >
+  <!-- SCREEN 1: Returning or New Player -->
+  <div id="returning-or-new" class="returning-or-new">
     <div class="card">
-    <h2>Welcome to the Evilest Cookie!</h2>
-    <p>Are you a new or returning player?</p> 
-    <form id ="new-or-returning">
-      <button type="submit" id="newplayer" >New Player</button>
-      <button type="submit" id="returningplayer">Returning Player</button>
-    </form>
+      <h2>Welcome to the Evilest Cookie!</h2>
+      <p>Are you a new or returning player?</p> 
+       <div class="mode-buttons">
+        <button type="button" id="newplayer">New Player</button>
+        <button type="button" id="returningplayer" class="secondary">Returning Player</button>
+      </div>
     </div>
   </div>
 
   <!-- SCREEN 1.5: Name Entry -->
-<div id="entry-screen" class="layout-container hidden">
+  <div id="entry-screen" class="entry-screen hidden">
     <div class="card">
-      <h2>Evilest Cookie</h2>
-      <p>Enter your name to begin. Trace the cookie outline as fast and accurately as you can!</p>
+      <h2 id = "entry-title">Evilest Cookie</h2>
+      <p id="entry-subtitle">Enter your name to begin. Trace the cookie outline as fast and accurately as you can!</p>
       <form id="entry-form">
         <input type="text" id="player-name" placeholder="Enter your name" required />
         <button type="submit" id="start-btn">Play</button>
       </form>
       <p id="entry-status" class="status"></p>
+      <button type="button" id="back-btn" class="back-link">&larr; Back</button>
     </div>
   </div>
-  
 
   <!-- SCREEN 2: Game & Leaderboard -->
-<div id="main-screen" class="layout-container hidden">
+  <div id="main-screen" class="layout-container hidden">
     
     <!-- Center Column: Cookie Tracing Arena -->
     <main class="center-column">
@@ -237,10 +245,10 @@
             id="cookie-image" 
             class="cookie-bg" 
             src="im.jpg" 
-            alt="Honeycomb Cookie" 
+            alt="Cookie" 
           />
-          <canvas id="trace-canvas" width="460" height="460"></canvas>
           <canvas id="photo-canvas" width="460" height="460"></canvas>
+          <canvas id="trace-canvas" width="460" height="460"></canvas>
         </div>
 
         <div class="controls">
