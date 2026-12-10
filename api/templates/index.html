@@ -1,32 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evilest Cookie</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
-      background-color:cadetblue;
-      color:antiquewhite;
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+      background-color: #fdf6ec;
+      color: #1f2937;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* Screen 1: Centered Name Entry */
+    .entry-screen {
+      max-width: 440px;
+      margin: 100px auto;
+    }
+    /* Screen 1.5: Centered Returning or new Player*/
+    .returning-or-new {
+      max-width: 440px;
+      margin: 100px auto;
+    }
+
+    /* Screen 2: Game in the Middle & Leaderboard on the Right */
+    .layout-container {
+      display: grid;
+      grid-template-columns: 1fr 520px 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    .center-column {
+      grid-column: 2;
+    }
+    .side-column {
+      grid-column: 3;
+      position: sticky;
+      top: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+    }
+
+    /* Stats bar above the cookie */
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #fef3c7;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    /* Layered Cookie Photo + Tracing Canvas */
+    .canvas-wrapper {
+      position: relative;
+      width: 460px;
+      height: 460px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #e5e7eb;
+      user-select: none;
+      touch-action: none;
+    }
+    .cookie-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    #trace-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    #photo-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 18px;
+      background-color: #d97706;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #b45309;
+    }
+    button.secondary {
+      background-color: #d97706;
+    }
+    button.secondary:hover {
+      background-color: #b45309;
+    }
+    .status {
+      margin-top: 12px;
+      margin-bottom: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #b45309;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background-color: #fef3c7;
+    }
+
+    @media (max-width: 1024px) {
+      .layout-container {
+        grid-template-columns: 1fr 320px;
+      }
+      .center-column { grid-column: 1; }
+      .side-column { grid-column: 2; }
+    }
+    @media (max-width: 768px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+      }
+      .center-column, .side-column {
+        grid-column: 1;
+        position: static;
+      }
+      .canvas-wrapper {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+      }
+      .back-link { 
+        background: none; 
+        color: #6b7280; 
+        padding: 0; 
+        margin-top: 12px; 
+        font-size: 14px; 
+        text-decoration: underline; 
+      }
     }
   </style>
-  <h1>Welcome to the Evilest Cookie</h1>
-  <button id="loadBtn">Click me</button>
-  <table id="myTable"></table>
-  
-  
-  <p id="logged_in">Your Name</p>  
-  <h2>Please enter your name:</h2>
-  <form id="contactForm">
-    
-    <input type="text" id="name" name="name" placeholder="Your name" required/>
-    <button type="submit" class="btn-primary">Submit</button>
-  </form>
-  <p id="message"></p>
+</head>
+<body>
 
-  <script src="/static/app.js"></script>
+  <!-- SCREEN 1: Returning or New Player -->
+  <div id="returning-or-new" class="returning-or-new">
+    <div class="card">
+      <h2>Welcome to the Evilest Cookie!</h2>
+      <p>Are you a new or returning player?</p> 
+       <div class="mode-buttons">
+        <button type="button" id="newplayer">New Player</button>
+        <button type="button" id="returningplayer" class="secondary">Returning Player</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1.5: Name Entry -->
+  <div id="entry-screen" class="entry-screen hidden">
+    <div class="card">
+      <h2 id = "entry-title">Evilest Cookie</h2>
+      <p id="entry-subtitle">Enter your name to begin. Trace the cookie outline as fast and accurately as you can!</p>
+      <form id="entry-form">
+        <input type="text" id="player-name" placeholder="Enter your name" required />
+        <button type="submit" id="start-btn">Play</button>
+      </form>
+      <p id="entry-status" class="status"></p>
+      <button type="button" id="back-btn" class="back-link">&larr; Back</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Game & Leaderboard -->
+  <div id="main-screen" class="layout-container hidden">
+    
+    <!-- Center Column: Cookie Tracing Arena -->
+    <main class="center-column">
+      <div class="card">
+        <h2 id="welcome-header">Player: </h2>
+
+        <div class="stats-bar">
+          <span>Time: <strong id="timer-display">0.0000s</strong></span>
+          <span>Accuracy: <strong id="accuracy-display">100%</strong></span>
+          <span>Score: <strong id="score-display">0</strong></span>
+        </div>
+
+        <div class="canvas-wrapper">
+          <img 
+            id="cookie-image" 
+            class="cookie-bg" 
+            src="im.jpg" 
+            alt="Cookie" 
+          />
+          <canvas id="photo-canvas" width="460" height="460"></canvas>
+          <canvas id="trace-canvas" width="460" height="460"></canvas>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="reset-btn" class="secondary">Reset Trace</button>
+          <button type="button" id="submit-score-btn" disabled>Submit Score</button>
+        </div>
+        <p id="game-status" class="status">Click and drag along the shape outline to start tracing!</p>
+      </div>
+    </main>
+
+    <!-- Right Side Column: Leaderboard -->
+    <aside class="side-column">
+      <div class="card">
+        <h2>Leaderboard</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Name</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr>
+              <td colspan="3">Loading leaderboard...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="cookie.js"></script>
 </body>
 </html>
-
